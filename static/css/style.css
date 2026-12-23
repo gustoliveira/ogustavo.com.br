@@ -411,34 +411,27 @@ a.top-nav-brand:hover {
   -webkit-box-orient: vertical;
 }
 
-.anim-typewriter {
-  position: relative;
-  width: 204px;
-  border-right: 3px solid orange;
-  margin-left: calc(calc(100% - 204px) / 2);
-  text-align: center;
-  white-space: nowrap;
-  overflow: hidden;
-
-  animation: typing 5s steps(17, end) infinite,
-    blinking-cursor 700ms steps(2) infinite;
+.typewriter-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 28px;
 }
 
-@keyframes typing {
-  0%, 10% {
-    width: 0;
-  }
-  35% {
-    width: 204px;
-  }
-  65% {
-    width: 204px;
-  }
-  90% {
-    width: 0;
-  }
-  100% {
-    width: 0;
+.anim-typewriter {
+  display: inline-block;
+  min-height: 24px;
+  padding-right: 2px;
+  border-right: 3px solid var(--primary-color-accent);
+  text-align: center;
+  white-space: nowrap;
+  animation: blinking-cursor 700ms steps(2) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-typewriter {
+    animation: none;
+    border-right: none;
   }
 }
 

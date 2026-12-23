@@ -1,7 +1,9 @@
 {{ define "main" }}
 <div class="site-header">
   <a class="site-title">Gustavo de Oliveira Ferreira</a>
-  <a class="site-title anim-typewriter">Software Engineer</a>
+  <div class="typewriter-wrapper">
+    <span class="site-title anim-typewriter" id="typewriter">Software Engineer</span>
+  </div>
   <div class="divider"></div>
   <a class="site-subtitle">Mobile Developer @ Nava Technologies (Grupo Byx) & B.S. in Computer Science @ UFBA</a>
   <a class="site-subtitle-phrase">I believe in the power of technology to transform simple ideas into incredible tools</a>
@@ -85,5 +87,50 @@
   </section>
 
 </div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const el = document.getElementById('typewriter');
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const terms = [
+      'Software Engineer',
+      'AI Researcher',
+      'Cyber Activist',
+      'Computer Scientist'
+    ];
+
+    let termIndex = 0;
+    let charIndex = terms[0].length;
+    let isDeleting = true;
+
+    function tick() {
+      const current = terms[termIndex];
+
+      if (isDeleting) {
+        charIndex--;
+        el.textContent = current.slice(0, charIndex);
+        if (charIndex === 0) {
+          isDeleting = false;
+          termIndex = (termIndex + 1) % terms.length;
+          setTimeout(tick, 350);
+        } else {
+          setTimeout(tick, 45);
+        }
+      } else {
+        charIndex++;
+        el.textContent = current.slice(0, charIndex);
+        if (charIndex === current.length) {
+          isDeleting = true;
+          setTimeout(tick, 2000);
+        } else {
+          setTimeout(tick, 85);
+        }
+      }
+    }
+
+    setTimeout(tick, 2000);
+  });
+</script>
 
 {{ end }}
