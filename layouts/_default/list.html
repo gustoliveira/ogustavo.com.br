@@ -1,0 +1,32 @@
+{{ define "main" }}
+
+<div class="post-body">
+
+  <div class="post-header">
+    <a class="post-title">{{ .Title }}</a>
+  </div>
+
+  <div class="list-items">
+    {{ range .Pages }}
+    <div class="block-item">
+      <a href="{{ .Permalink }}" class="block-item-link">
+        {{ if not .Date.IsZero }}
+        <div class="block-item-title">{{ .Date.Format "2006-01-02" }}</div>
+        <div class="block-description">{{ .Title }}</div>
+        {{ else }}
+        <div class="block-item-title">{{ .Title }}</div>
+        <div class="block-description">{{ .Params.Subtitle }}</div>
+        {{ end }}
+      </a>
+    </div>
+    {{ end }}
+  </div>
+
+  <div class="post-footer">
+    <a class="post-footer-text" href="{{ .Site.Home.RelPermalink }}">← Back to Home Page</a>
+    <a class="post-footer-text">Salvador Bahia, Brazil</a>
+  </div>
+
+</div>
+
+{{ end }}

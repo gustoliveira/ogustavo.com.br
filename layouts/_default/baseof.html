@@ -56,6 +56,27 @@
     </script>
   </head>
   <body>
+    {{- $currentPath := "~/ogustavo" -}}
+    {{- if eq .Type "about-me" -}}
+      {{- $currentPath = "~/ogustavo/about-me" -}}
+    {{- else if and .IsPage .Section -}}
+      {{- $slug := .Slug | default .File.ContentBaseName -}}
+      {{- $currentPath = printf "~/ogustavo/%s/%s" .Section $slug -}}
+    {{- else if .Section -}}
+      {{- $currentPath = printf "~/ogustavo/%s" .Section -}}
+    {{- end -}}
+    <nav class="top-nav" aria-label="Main navigation">
+      {{- if .Parent }}
+      <a class="top-nav-brand" href="{{ .Parent.RelPermalink }}" title="cd .. ({{ .Parent.Title }})">{{ $currentPath }}</a>
+      {{- else }}
+      <span class="top-nav-brand">{{ $currentPath }}</span>
+      {{- end }}
+      <div class="top-nav-links">
+        <a class="top-nav-link{{ if .IsHome }} active{{ end }}" href="{{ .Site.Home.RelPermalink }}">[ home ]</a>
+        <a class="top-nav-link{{ if eq .Section "posts" }} active{{ end }}" href="{{ "posts/" | relURL }}">[ posts ]</a>
+        <a class="top-nav-link{{ if eq .Type "about-me" }} active{{ end }}" href="{{ "about-me/" | relURL }}">[ about-me ]</a>
+      </div>
+    </nav>
     {{ block "main" . }}{{ end }}
     <footer class="site-footer" >
       <a><p>Copyright &copy; {{ now.Year }} Gustavo de Oliveira Ferreira. All rights reserved.</a>

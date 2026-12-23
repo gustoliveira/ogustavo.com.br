@@ -197,6 +197,53 @@ td:not(:first-child) {
   margin-bottom: 0px;
 }
 
+.top-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 2px solid black;
+  padding-bottom: 12px;
+  margin-bottom: 30px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.top-nav-brand {
+  text-decoration: none;
+  color: black;
+  padding: 4px 8px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: background-color 0.2s ease;
+}
+
+a.top-nav-brand:hover {
+  background-color: var(--primary-color-accent);
+}
+
+.top-nav-links {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 10px;
+}
+
+.top-nav-link {
+  text-decoration: none;
+  color: black;
+  padding: 4px 10px;
+  background-color: var(--primary-color-light);
+  transition: background-color 0.2s ease;
+}
+
+.top-nav-link:hover,
+.top-nav-link.active {
+  background-color: var(--primary-color-accent);
+}
+
 .site-header {
   align-items: center;
   justify-content: space-between;
@@ -430,6 +477,11 @@ td:not(:first-child) {
 }
 
 @media screen and (max-width: 500px) {
+  .top-nav {
+    flex-direction: column;
+    gap: 12px;
+  }
+
   .block-title {
     width: 146px;
     color: black;
