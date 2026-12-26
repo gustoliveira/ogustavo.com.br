@@ -1,0 +1,17 @@
+{{ define "main" }}
+
+<main class="minimal-404">
+  <div class="minimal-code">404</div>
+  <hr class="minimal-rule">
+  <div class="minimal-title">Page not found</div>
+  <p class="minimal-desc">
+    Looks like this route doesn't exist. Nothing to see here — you can head back home or explore the posts below.
+  </p>
+  <div class="minimal-links">
+    <a class="top-nav-link" href="{{ .Site.Home.RelPermalink }}">[ ← back home ]</a>
+    <a class="top-nav-link" href="{{ "posts/" | relURL }}">[ recent posts ]</a>
+    <a class="top-nav-link" href="{{ "about-me/" | relURL }}">[ about-me ]</a>
+  </div>
+</main>
+
+{{ end }}

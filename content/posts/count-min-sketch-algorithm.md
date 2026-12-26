@@ -111,7 +111,7 @@ Collisions are inevitable, especially with a large stream of data and a limited 
 
 **Count-Min Sketch Implementation in Python**
 
-```
+```python
 import numpy as np
 import math
 

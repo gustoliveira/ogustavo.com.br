@@ -48,6 +48,7 @@ a {
 
 img[src$='#floatleft'] {
   height: 210px;
+  width: auto;
   float: left;
   padding-right: 40px;
   padding-left: 10px;
@@ -59,11 +60,17 @@ code {
   font-style: italic;
 }
 
-code.hljs {
+.highlight pre {
   font-family: var(--font-family);
   border: 1.5px solid black;
   line-height: 22px !important;
   background-color: var(--primary-color) !important;
+  padding: 14px 16px;
+  overflow-x: auto;
+}
+
+.highlight pre code {
+  font-family: var(--font-family);
   font-style: normal;
   font-weight: 700;
 }
@@ -473,6 +480,50 @@ a.top-nav-brand:hover {
 
 .tooltip:hover .tooltip-text {
   visibility: visible;
+}
+
+.minimal-404 {
+  min-height: calc(100vh - 230px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.minimal-code {
+  font-size: 72px;
+  font-weight: bold;
+  letter-spacing: 8px;
+  line-height: 1;
+  margin-bottom: 16px;
+}
+
+.minimal-rule {
+  width: 120px;
+  border: 0;
+  border-top: 2px solid black;
+  margin: 12px 0 24px 0;
+}
+
+.minimal-title {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.minimal-desc {
+  font-size: 14px;
+  max-width: 480px;
+  line-height: 24px;
+  margin-bottom: 32px;
+}
+
+.minimal-links {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
 }
 
 @media screen and (max-width: 500px) {

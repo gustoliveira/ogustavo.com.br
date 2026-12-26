@@ -1,0 +1,18 @@
+{{- $u := urls.Parse .Destination -}}
+{{- $path := strings.TrimPrefix "/" $u.Path -}}
+{{- $fragment := "" -}}
+{{- if $u.Fragment -}}
+  {{- $fragment = printf "#%s" $u.Fragment -}}
+{{- end -}}
+{{- $img := resources.Get $path -}}
+{{- if $img -}}
+  {{- $processed := $img -}}
+  {{- if gt $img.Width 420 -}}
+    {{- $processed = $img.Resize "420x webp q85" -}}
+  {{- else -}}
+    {{- $processed = $img.Process "webp q85" -}}
+  {{- end -}}
+  <img src="{{ $processed.RelPermalink }}{{ $fragment }}" alt="{{ .Text }}" width="{{ $processed.Width }}" height="{{ $processed.Height }}" loading="lazy" decoding="async"{{ with .Title }} title="{{ . }}"{{ end }}>
+{{- else -}}
+  <img src="{{ .Destination | safeURL }}" alt="{{ .Text }}" loading="lazy" decoding="async"{{ with .Title }} title="{{ . }}"{{ end }}>
+{{- end -}}

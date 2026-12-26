@@ -10,7 +10,11 @@
       {{ with .Site.Params.description }}<meta name="description" content="{{ . }}">{{ end }}
     {{ end }}
     {{ with .Site.Params.author }}<meta name="author" content="{{ . }}">{{ end }}
-    <link rel="stylesheet" href="{{ "css/style.css" | relURL }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&display=swap">
+    {{- $css := resources.Get "css/style.css" | minify | fingerprint -}}
+    <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
     {{ with .OutputFormats.Get "RSS" -}}
     {{ printf `<link rel="%s" type="%s" href="%s" title="%s">` .Rel .MediaType.Type .RelPermalink $.Site.Title | safeHTML }}
     {{- end }}
@@ -22,10 +26,6 @@
     {{ if .HasShortcode "chartjs" }}
       <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
     {{ end }}
-
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/highlight.min.js"></script>
-    <script>hljs.highlightAll();</script>
     <script>
       document.addEventListener('DOMContentLoaded', function() {
         const tables = document.querySelectorAll('table');
@@ -59,7 +59,9 @@
   </head>
   <body>
     {{- $currentPath := "~/ogustavo" -}}
-    {{- if eq .Type "about-me" -}}
+    {{- if eq .Kind "404" -}}
+      {{- $currentPath = "~/ogustavo/404" -}}
+    {{- else if eq .Type "about-me" -}}
       {{- $currentPath = "~/ogustavo/about-me" -}}
     {{- else if and .IsPage .Section -}}
       {{- $slug := .Slug | default .File.ContentBaseName -}}

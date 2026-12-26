@@ -2,8 +2,6 @@ baseURL = 'https://www.ogustavo.com.br/'
 defaultContentLanguage = 'en-us'
 title = 'Gustavo de Oliveira Ferreira'
 
-theme = 'blank'
-
 [params]
   description = 'Mobile Software Engineer specializing in Flutter and Dart, sharing insights on algorithms, mobile architecture, and software engineering.'
   author = 'Gustavo de Oliveira Ferreira'
@@ -16,6 +14,10 @@ enableRobotsTXT = true
   priority = 0.5
 
 [markup]
+  [markup.highlight]
+    noClasses = true
+    style = 'github'
+    tabWidth = 4
   [markup.goldmark]
     [markup.goldmark.extensions]
       [markup.goldmark.extensions.passthrough]
