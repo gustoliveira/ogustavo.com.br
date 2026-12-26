@@ -1,12 +1,10 @@
 <!DOCTYPE html>
-<html lang="{{ .Site.LanguageCode | default "en-us" }}">
+<html lang="{{ .Site.Language.Lang | default "en-us" }}">
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ .Title }}</title>
-    {{ if .Params.description }}
-      <meta name="description" content="{{ .Params.description }}">
-    {{ else if .Description }}
+    {{ if .Description }}
       <meta name="description" content="{{ .Description }}">
     {{ else }}
       {{ with .Site.Params.description }}<meta name="description" content="{{ . }}">{{ end }}
@@ -19,6 +17,10 @@
 
     {{ if .Param "math" }}
       {{ partialCached "math.html" . }}
+    {{ end }}
+
+    {{ if .HasShortcode "chartjs" }}
+      <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
     {{ end }}
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css">
@@ -79,7 +81,7 @@
     </nav>
     {{ block "main" . }}{{ end }}
     <footer class="site-footer" >
-      <a><p>Copyright &copy; {{ now.Year }} Gustavo de Oliveira Ferreira. All rights reserved.</a>
+      <p>Copyright &copy; {{ now.Year }} Gustavo de Oliveira Ferreira. All rights reserved.</p>
     </footer>
   </body>
 </html>

@@ -58,8 +58,7 @@
       {{ range first 5 (where .Site.RegularPages "Type" "posts") }}
       <div class="block-item">
         <a href="{{ .Permalink }}" class="block-item-link">
-          <div class="block-item-title" datetime="{{ .Date.Format " 01-02-2006" }}">{{ .Date.Format "2006-01-02" }}
-          </div>
+          <time class="block-item-title" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
           <div class="block-description">{{ .Title }}</div>
         </a>
       </div>
@@ -75,14 +74,14 @@
       </span>
     </div>
     <div class="block-body">
-      <!-- {{ range first 5 (where .Site.RegularPages "Type" "miscellaneous") }} -->
+      {{ range first 5 (where .Site.RegularPages "Type" "miscellaneous") }}
       <div class="block-item">
         <a href="{{ .Permalink }}" class="block-item-link">
           <div class="block-item-title">{{ .Title }}</div>
           <div class="block-description">{{ .Params.Subtitle }}</div>
         </a>
       </div>
-      <!-- {{ end }} -->
+      {{ end }}
     </div>
   </section>
 

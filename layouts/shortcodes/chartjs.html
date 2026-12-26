@@ -2,13 +2,12 @@
     <canvas id="{{ .Get "id" }}"></canvas>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script>
-    (async function() {
+    document.addEventListener('DOMContentLoaded', async function() {
         const styles = getComputedStyle(document.body);
         const fontFamily = styles.getPropertyValue('--font-family').trim();
         const textColor = styles.getPropertyValue('--text-color').trim();
-        const titleColor = styles.getPropertyValue('--color-blue').trim();
+        const titleColor = styles.getPropertyValue('--custom-blue').trim();
 
         Chart.defaults.font.family = fontFamily;
         Chart.defaults.color = textColor;
@@ -17,7 +16,7 @@
         const ctx = document.getElementById('{{ .Get "id" }}');
         
         let chartData;
-        const dataUrl = '{{ .Get "url" }}';
+        const dataUrl = '{{ with .Get "url" }}{{ . | strings.TrimPrefix "/" | relURL }}{{ end }}';
 
         if (dataUrl) {
             try {
@@ -102,5 +101,5 @@
                 }
             });
         }
-    })();
+    });
 </script>

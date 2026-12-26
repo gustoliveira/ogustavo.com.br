@@ -1,5 +1,5 @@
-baseURL = 'https://gustoliveira.github.io/personal-site/'
-languageCode = 'en-us'
+baseURL = 'https://www.ogustavo.com.br/'
+defaultContentLanguage = 'en-us'
 title = 'Gustavo de Oliveira Ferreira'
 
 theme = 'blank'
