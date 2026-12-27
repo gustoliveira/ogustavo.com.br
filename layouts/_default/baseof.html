@@ -3,13 +3,31 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ .Title }}</title>
-    {{ if .Description }}
-      <meta name="description" content="{{ .Description }}">
-    {{ else }}
-      {{ with .Site.Params.description }}<meta name="description" content="{{ . }}">{{ end }}
-    {{ end }}
+    {{- $pageTitle := cond .IsHome .Site.Title (printf "%s | %s" .Title .Site.Title) -}}
+    {{- $pageDesc := .Description | default .Site.Params.description -}}
+    {{- $ogType := cond (and .IsPage (eq .Section "posts")) "article" "website" -}}
+    <title>{{ $pageTitle }}</title>
+    {{ with $pageDesc }}<meta name="description" content="{{ . }}">{{ end }}
     {{ with .Site.Params.author }}<meta name="author" content="{{ . }}">{{ end }}
+    {{- if ne .Kind "404" }}
+    <link rel="canonical" href="{{ .Permalink }}">
+    {{- end }}
+    <link rel="icon" type="image/svg+xml" href="{{ "favicon.svg" | relURL }}">
+
+    <meta property="og:title" content="{{ $pageTitle }}">
+    {{ with $pageDesc }}<meta property="og:description" content="{{ . }}">{{ end }}
+    <meta property="og:type" content="{{ $ogType }}">
+    {{- if ne .Kind "404" }}
+    <meta property="og:url" content="{{ .Permalink }}">
+    {{- end }}
+    <meta property="og:site_name" content="{{ .Site.Title }}">
+    {{- if and .IsPage (not .Date.IsZero) }}
+    <meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
+    {{- end }}
+
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="{{ $pageTitle }}">
+    {{ with $pageDesc }}<meta name="twitter:description" content="{{ . }}">{{ end }}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&display=swap">
