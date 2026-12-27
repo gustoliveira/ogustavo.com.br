@@ -45,10 +45,10 @@ For now, what we have (or rather, don't have, lol) is a published plan detailing
 
 ### References
 
-- BROOKS, M. Android and Wear OS are getting a big refresh. **[Available here](https://blog.google/products/android/material-3-expressive-android-wearos-launch)**. Acessed 13 may. 2025.
+- BROOKS, M. Android and Wear OS are getting a big refresh. **[Available here](https://blog.google/products/android/material-3-expressive-android-wearos-launch)**. Accessed 13 may. 2025.
 
-- Expressive Design: Google's UX Research. **[Available here](https://design.google/library/expressive-material-design-google-research)**. Acessed 15 may. 2025.
+- Expressive Design: Google's UX Research. **[Available here](https://design.google/library/expressive-material-design-google-research)**. Accessed 15 may. 2025.
 
-- Github Issue: Move the material and cupertino packages outside of Flutter #101479. **[Available here](https://github.com/flutter/flutter/issues/101479)**. Acessed 15 may. 2025.
+- Github Issue: Move the material and cupertino packages outside of Flutter #101479. **[Available here](https://github.com/flutter/flutter/issues/101479)**. Accessed 15 may. 2025.
 
-- Github Issue: ☂️ Bring Material 3 Expressive to Flutter #168813. **[Available here](https://github.com/flutter/flutter/issues/168813)**. Acessed 15 may. 2025.
+- Github Issue: ☂️ Bring Material 3 Expressive to Flutter #168813. **[Available here](https://github.com/flutter/flutter/issues/168813)**. Accessed 15 may. 2025.

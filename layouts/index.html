@@ -19,31 +19,15 @@
       </span>
     </h2>
     <div class="block-body">
-
+      {{ range hugo.Data.projects }}
       <div class="block-item">
-        <a href="https://github.com/gustoliveira/polyglot" class="block-item-link">
-          <div class="block-item-title">polyglot</div>
-          <div class="block-description">CLI tool to manage translations in android projects</div>
-          <div class="block-after">Golang, Kotlin, Bash</div>
+        <a href="{{ .url }}" class="block-item-link">
+          <div class="block-item-title">{{ .name }}</div>
+          <div class="block-description">{{ .description }}</div>
+          <div class="block-after">{{ .stack }}</div>
         </a>
       </div>
-
-      <div class="block-item">
-        <a href="https://github.com/gustoliveira/hiraishin" class="block-item-link">
-          <div class="block-item-title">hiraishin</div>
-          <div class="block-description">Fly wherever you want</div>
-          <div class="block-after">Nodejs</div>
-        </a>
-      </div>
-
-      <div class="block-item">
-        <a href="https://github.com/gustoliveira/veil" class="block-item-link">
-          <div class="block-item-title">veil</div>
-          <div class="block-description">Encrypt files and stores them inside your git repository using ssh keys</div>
-          <div class="block-after">Golang, SSH, Age</div>
-        </a>
-      </div>
-
+      {{ end }}
     </div>
   </section>
 

@@ -19,7 +19,7 @@ The best (and the only?) terminal emulator I have used
 
 ### fzf
 
-Just like tmux, and can't understand how someone live wihtout
+Just like tmux, and can't understand how someone live without
 
 ### Flameshot
 

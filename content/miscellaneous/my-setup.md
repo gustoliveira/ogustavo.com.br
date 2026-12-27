@@ -14,7 +14,7 @@ description: "My daily development setup including hardware specs, custom Sofle 
 - Ajazz AJ139 Pro
 - Fenvi AX200 Wifi & Bluetooth
 - Support F80
-- RTX 1650 Super
+- GTX 1650 Super
 - Superframe Prisma V3 27 Pol
 
 ### Sofle V2 Keyboard

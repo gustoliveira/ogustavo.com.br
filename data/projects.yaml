@@ -1,0 +1,14 @@
+- name: polyglot
+  url: https://github.com/gustoliveira/polyglot
+  description: CLI tool to manage translations in android projects
+  stack: Golang, Kotlin, Bash
+
+- name: hiraishin
+  url: https://github.com/gustoliveira/hiraishin
+  description: Fly wherever you want
+  stack: Nodejs
+
+- name: veil
+  url: https://github.com/gustoliveira/veil
+  description: Encrypt files and stores them inside your git repository using ssh keys
+  stack: Golang, SSH, Age

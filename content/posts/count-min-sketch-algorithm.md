@@ -3,9 +3,6 @@ title: "Count-Min Sketch: Estimating Event Frequencies in Massive Data Streams"
 date: 2025-02-14
 draft: false
 description: "Learn how the Count-Min Sketch probabilistic data structure efficiently estimates event frequencies in massive data streams using sub-linear space complexity."
-comments:
-  - text: "If the overflow happens on the lower end of the range, it's technically called 'underflow'"
-  - text: "In C++ for example, signed integer overflow is undefined behaviour"
 params:
     math: true
 ---
@@ -94,10 +91,10 @@ For example, to estimate the count of 'S':
 
 So we look up the values in our table:
 
-*   Table = 2
-*   Table = 2
-*   Table = 2
-*   Table = 4
+*   `Table[0][6]` = 2
+*   `Table[1][2]` = 2
+*   `Table[2][4]` = 2
+*   `Table[3][1]` = 4
 
 The minimum of `[2, 2, 2, 4]` is 2.  Therefore, our estimate for the number of times 'S' appeared in the stream is 2.
 
@@ -183,7 +180,7 @@ As shown in the graph below, the difference is stark. As the number of unique el
 {{< /chartjs >}}
 
 - Hash Tables and BSTs exhibit linear memory growth \({O(n)}\). Every new unique element requires new memory allocation.
-Of course, the Hash Table space complexity depends on the implementation and how to handle collisions. But we have a expected behavior of size. As we add new elements, the hash performance starts to degrade, and than, in order to keep the performance, it creates a new bigger table with nem hash functions and redistribute the sizes the elements. That's the reason we see some big increases at some points.
+Of course, the Hash Table space complexity depends on the implementation and how to handle collisions. But we have a expected behavior of size. As we add new elements, the hash performance starts to degrade, and then, in order to keep the performance, it creates a new bigger table with new hash functions and redistributes the elements. That's the reason we see some big increases at some points.
 
     - Notice the line representing the Hash Table, it increases in sudden vertical jumps rather than a smooth diagonal. This is standard behavior for hash maps. As the table fills up and hits its load factor, i.e, Load Factor = (Number of Unique Elements) / (Number of Buckets)*, the implementation automatically allocates a new, larger block of memory (usually doubling the size) and rehashes the existing elements into this new space. These allocation events create the visible "staircase" pattern in memory usage.
 
@@ -216,4 +213,4 @@ The Count-Min Sketch provides an efficient way to estimate event frequencies in 
 
 *   CORMODE, G.; MUTHUKRISHNAN, S. **What's hot and what's not: tracking most frequent items dynamically. ACM Transactions on Database Systems**, v. 30, n. 1, p. 249-278, mar. 2005.
 
-*   SCHWARZ, K. Count-Min Sketches. **[Available here](https://web.stanford.edu/class/archive/cs/cs166/cs166.1206/lectures/10/Slides10.pdf)**. Acessed 20 jan. 2025.
+*   SCHWARZ, K. Count-Min Sketches. **[Available here](https://web.stanford.edu/class/archive/cs/cs166/cs166.1206/lectures/10/Slides10.pdf)**. Accessed 20 jan. 2025.

@@ -169,30 +169,11 @@ td:not(:first-child) {
   text-align: center;
 }
 
-.content-with-comments {
-  display: flex;
-  gap: 20px;
-}
-
 .post-body {
   text-align: left;
   max-width: 78ch;
   margin: 0 auto;
   min-height: calc(100vh - 90px);
-}
-
-.comments {
-  flex: 1;
-  padding: 10px;
-}
-
-.comment {
-  margin-bottom: 10px;
-  padding: 5px;
-  width: 150px;
-  font-style: italic;
-  color: black;
-  text-align: start;
 }
 
 .post-header {
