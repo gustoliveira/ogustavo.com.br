@@ -15,6 +15,20 @@
     <link rel="icon" type="image/svg+xml" href="{{ "favicon.svg" | relURL }}">
     <meta name="theme-color" content="#FFF8EA" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)">
+    <script>
+      (function() {
+        try {
+          var saved = localStorage.getItem('theme');
+          if (saved === 'light' || saved === 'dark') {
+            document.documentElement.setAttribute('data-theme', saved);
+            var color = saved === 'dark' ? '#141414' : '#FFF8EA';
+            document.querySelectorAll('meta[name="theme-color"]').forEach(function(m) {
+              m.setAttribute('content', color);
+            });
+          }
+        } catch (e) {}
+      })();
+    </script>
 
     <meta property="og:title" content="{{ $pageTitle }}">
     {{ with $pageDesc }}<meta property="og:description" content="{{ . }}">{{ end }}
@@ -95,6 +109,15 @@
       {{- else }}
       <span class="top-nav-brand">{{ $currentPath }}</span>
       {{- end }}
+      <button class="theme-icon-btn" id="theme-toggle" type="button" aria-label="Toggle light or dark theme" title="Toggle light/dark theme">
+        <svg class="svg-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+        <svg class="svg-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+        </svg>
+      </button>
       <div class="top-nav-links">
         <a class="top-nav-link{{ if .IsHome }} active{{ end }}" href="{{ .Site.Home.RelPermalink }}">[ home ]</a>
         <a class="top-nav-link{{ if eq .Section "posts" }} active{{ end }}" href="{{ "posts/" | relURL }}">[ posts ]</a>
@@ -105,5 +128,54 @@
     <footer class="site-footer" >
       <p>Copyright &copy; {{ now.Year }} Gustavo de Oliveira Ferreira. All rights reserved.</p>
     </footer>
+    <script>
+      (function() {
+        const btn = document.getElementById('theme-toggle');
+        if (!btn) return;
+        const root = document.documentElement;
+        const mq = window.matchMedia('(prefers-color-scheme: dark)');
+
+        function currentTheme() {
+          const explicit = root.getAttribute('data-theme');
+          if (explicit === 'light' || explicit === 'dark') return explicit;
+          return mq.matches ? 'dark' : 'light';
+        }
+
+        function syncMetaAndAria() {
+          const active = currentTheme();
+          const color = active === 'dark' ? '#141414' : '#FFF8EA';
+          document.querySelectorAll('meta[name="theme-color"]').forEach(function(m) {
+            m.setAttribute('content', color);
+          });
+          btn.setAttribute('aria-pressed', active === 'dark' ? 'true' : 'false');
+          btn.setAttribute('aria-label', active === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+          btn.setAttribute('title', active === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+        }
+
+        btn.addEventListener('click', function() {
+          const next = currentTheme() === 'dark' ? 'light' : 'dark';
+          root.setAttribute('data-theme', next);
+          try { localStorage.setItem('theme', next); } catch (e) {}
+          syncMetaAndAria();
+        });
+
+        window.addEventListener('storage', function(e) {
+          if (e.key === 'theme') {
+            if (e.newValue === 'light' || e.newValue === 'dark') {
+              root.setAttribute('data-theme', e.newValue);
+            } else {
+              root.removeAttribute('data-theme');
+            }
+            syncMetaAndAria();
+          }
+        });
+
+        if (mq.addEventListener) {
+          mq.addEventListener('change', syncMetaAndAria);
+        }
+
+        syncMetaAndAria();
+      })();
+    </script>
   </body>
 </html>
