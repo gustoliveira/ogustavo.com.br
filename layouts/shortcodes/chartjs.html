@@ -1,4 +1,4 @@
-<div style="position: relative; height: {{ .Get "height" | default "400px" }}; width: {{ .Get "width" | default "100%" }}; margin: 40px auto;">
+<div class="chart-container" style="--chart-height: {{ .Get "height" | default "400px" }}; --chart-width: {{ .Get "width" | default "100%" }};">
     <canvas id="{{ .Get "id" }}"></canvas>
 </div>
 
@@ -23,7 +23,7 @@
                 const response = await fetch(dataUrl);
                 chartData = await response.json();
             } catch (error) {
-                console.error("Erro:", error);
+                console.error("Error loading chart data:", error);
             }
         } else {
             {{ $innerContent := trim .Inner " \r\n" }}
