@@ -19,7 +19,7 @@
       </span>
     </h2>
     <div class="block-body">
-      {{ range hugo.Data.projects }}
+      {{ range .Site.Data.projects }}
       <div class="block-item">
         <a href="{{ .url }}" class="block-item-link">
           <div class="block-item-title">{{ .name }}</div>
