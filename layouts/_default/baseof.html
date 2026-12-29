@@ -13,6 +13,8 @@
     <link rel="canonical" href="{{ .Permalink }}">
     {{- end }}
     <link rel="icon" type="image/svg+xml" href="{{ "favicon.svg" | relURL }}">
+    <meta name="theme-color" content="#FFF8EA" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)">
 
     <meta property="og:title" content="{{ $pageTitle }}">
     {{ with $pageDesc }}<meta property="og:description" content="{{ . }}">{{ end }}

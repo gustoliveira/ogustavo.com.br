@@ -4,14 +4,43 @@
 
 <script>
     document.addEventListener('DOMContentLoaded', async function() {
-        const styles = getComputedStyle(document.body);
-        const fontFamily = styles.getPropertyValue('--font-family').trim();
-        const textColor = styles.getPropertyValue('--text-color').trim();
-        const titleColor = styles.getPropertyValue('--custom-blue').trim();
+        function getThemePalette() {
+            const styles = getComputedStyle(document.documentElement);
+            const v = (name, fallback) => styles.getPropertyValue(name).trim() || fallback;
+            return {
+                fontFamily: v('--font-family', 'monospace'),
+                textColor: v('--text-color', '#000000'),
+                titleColor: v('--custom-blue', '#3D5A80'),
+                gridColor: v('--chart-grid-color', 'rgba(0,0,0,0.05)'),
+                tooltipBg: v('--chart-tooltip-bg', 'rgba(33, 33, 33, 0.9)'),
+                tooltipText: v('--chart-tooltip-text', '#FFFFFF'),
+                colorMap: {
+                    '#3d5a80': v('--custom-blue', '#3D5A80'),
+                    '#3d5a8030': v('--custom-blue-alpha', '#3D5A8030'),
+                    '#e63946': v('--custom-red', '#E63946'),
+                    '#e6394630': v('--custom-red-alpha', '#E6394630'),
+                    '#2d6a4f': v('--custom-green', '#2D6A4F'),
+                    '#2d6a4f30': v('--custom-green-alpha', '#2D6A4F30')
+                }
+            };
+        }
 
-        Chart.defaults.font.family = fontFamily;
-        Chart.defaults.color = textColor;
-        Chart.defaults.scale.grid.color = "rgba(0,0,0,0.05)"; 
+        function mapDatasetColors(datasets, originalColors, colorMap) {
+            datasets.forEach((ds, i) => {
+                const orig = originalColors[i];
+                if (orig.borderColor && typeof orig.borderColor === 'string') {
+                    ds.borderColor = colorMap[orig.borderColor.toLowerCase()] || orig.borderColor;
+                }
+                if (orig.backgroundColor && typeof orig.backgroundColor === 'string') {
+                    ds.backgroundColor = colorMap[orig.backgroundColor.toLowerCase()] || orig.backgroundColor;
+                }
+            });
+        }
+
+        const palette = getThemePalette();
+        Chart.defaults.font.family = palette.fontFamily;
+        Chart.defaults.color = palette.textColor;
+        Chart.defaults.scale.grid.color = palette.gridColor;
 
         const ctx = document.getElementById('{{ .Get "id" }}');
         
@@ -30,8 +59,14 @@
             chartData = {{ if $innerContent }} {{ $innerContent | safeJS }} {{ else }} null {{ end }};
         }
 
-        if (chartData) {
-            new Chart(ctx, {
+        if (chartData && Array.isArray(chartData.datasets)) {
+            const originalColors = chartData.datasets.map(ds => ({
+                borderColor: ds.borderColor,
+                backgroundColor: ds.backgroundColor
+            }));
+            mapDatasetColors(chartData.datasets, originalColors, palette.colorMap);
+
+            const chart = new Chart(ctx, {
                 type: '{{ .Get "type" | default "line" }}',
                 data: chartData,
                 options: {
@@ -49,18 +84,20 @@
                         title: { 
                             display: true, 
                             text: '{{ .Get "title" }}',
-                            color: titleColor,
-                            font: { size: 12, weight: 'bold', family: fontFamily },
+                            color: palette.titleColor,
+                            font: { size: 12, weight: 'bold', family: palette.fontFamily },
                             padding: { bottom: 20 }
                         },
                         legend: {
-                            labels: { usePointStyle: true, boxWidth: 8 }
+                            labels: { usePointStyle: true, boxWidth: 8, color: palette.textColor }
                         },
                         tooltip: {
                             enabled: true,
-                            backgroundColor: 'rgba(33, 33, 33, 0.9)',
-                            titleFont: { family: fontFamily },
-                            bodyFont: { family: fontFamily },
+                            backgroundColor: palette.tooltipBg,
+                            titleColor: palette.tooltipText,
+                            bodyColor: palette.tooltipText,
+                            titleFont: { family: palette.fontFamily },
+                            bodyFont: { family: palette.fontFamily },
                             callbacks: {
                               label: function(context) {
                                 let label = context.dataset.label || '';
@@ -77,17 +114,21 @@
                     },
                     scales: {
                         x: { 
-                            title: { display: true, text: '{{ .Get "xlabel" }}', font: { weight: 'bold' } },
+                            title: { display: true, text: '{{ .Get "xlabel" }}', color: palette.textColor, font: { weight: 'bold' } },
+                            grid: { color: palette.gridColor },
                             ticks: {
+                                color: palette.textColor,
                                 maxTicksLimit: 12,
                                 autoSkip: true,
                                 maxRotation: 0
                             }
                         },
                         y: { 
-                            title: { display: true, text: '{{ .Get "ylabel" }}', font: { weight: 'bold' } },
+                            title: { display: true, text: '{{ .Get "ylabel" }}', color: palette.textColor, font: { weight: 'bold' } },
+                            grid: { color: palette.gridColor },
                             border: { display: false },
                             ticks: {
+                              color: palette.textColor,
                               callback: function(value, index, values) {
                                 return new Intl.NumberFormat('en-US', {
                                   notation: "compact",
@@ -99,6 +140,34 @@
                         }
                     }
                 }
+            });
+
+            function applyThemeToChart() {
+                const next = getThemePalette();
+                Chart.defaults.color = next.textColor;
+                Chart.defaults.scale.grid.color = next.gridColor;
+                mapDatasetColors(chart.data.datasets, originalColors, next.colorMap);
+                chart.options.plugins.title.color = next.titleColor;
+                chart.options.plugins.legend.labels.color = next.textColor;
+                chart.options.plugins.tooltip.backgroundColor = next.tooltipBg;
+                chart.options.plugins.tooltip.titleColor = next.tooltipText;
+                chart.options.plugins.tooltip.bodyColor = next.tooltipText;
+                chart.options.scales.x.title.color = next.textColor;
+                chart.options.scales.x.ticks.color = next.textColor;
+                chart.options.scales.x.grid.color = next.gridColor;
+                chart.options.scales.y.title.color = next.textColor;
+                chart.options.scales.y.ticks.color = next.textColor;
+                chart.options.scales.y.grid.color = next.gridColor;
+                chart.update('none');
+            }
+
+            const mq = window.matchMedia('(prefers-color-scheme: dark)');
+            if (mq.addEventListener) {
+                mq.addEventListener('change', applyThemeToChart);
+            }
+            new MutationObserver(applyThemeToChart).observe(document.documentElement, {
+                attributes: true,
+                attributeFilter: ['data-theme']
             });
         }
     });

@@ -15,7 +15,7 @@ enableRobotsTXT = true
 
 [markup]
   [markup.highlight]
-    noClasses = true
+    noClasses = false
     style = 'github'
     tabWidth = 4
   [markup.goldmark]
